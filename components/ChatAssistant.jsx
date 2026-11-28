@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { parseQuery, matchScholarships, closingNext, shortTitle, levelLabel } from '../lib/match';
 import { nextDate, daysLeft } from '../lib/collections';
-import { PRICE_GROUPS, fmtKES } from '../lib/pricing';
+import { PRICE_GROUPS, fmtKES, ONLINE_PAYMENTS } from '../lib/pricing';
 import { scholarships } from '../lib/data';
 
 // AI assistant: questions go to /api/ai/chat (third-party AI model, answering only from our listings and
@@ -17,13 +17,13 @@ function answer(text) {
     return { text: "Hello! Tell me what you're looking for, for example \"fully funded Master's in Europe\", \"PhD in the UK\" or \"internships for Kenyans\". I can also help with prices, templates and how to apply." };
   }
   if (is(/price|cost|how much|charge|fee|pay for|rates?\b/) && !is(/scholarship covers|tuition/)) {
-    return { text: `Scholarship information on ScholarNexus is always free. Our paid services (CV and SOP reviews, thesis formatting, editing, data analysis, publication and career support) start from ${fmtKES(cheapest)}.`, links: [['See all prices', '/pricing']] };
+    return { text: `Scholarship information on ScholarNexus is always free. Our paid services (CV and SOP reviews, study-abroad consultations, LinkedIn, online-work and career support) start from ${fmtKES(cheapest)}.`, links: [['See all prices', '/pricing']] };
   }
   if (is(/template|sample|example|format of (a )?(cv|letter|sop)/)) {
     return { text: 'You can preview our sample academic CV, motivation letter, SOP, cover letter, recommendation letter and research proposal. Full Word files are KES 250 each or KES 1,050 for all six.', links: [['Preview templates', '/templates']] };
   }
   if (is(/m-?pesa|card|paystack|payment|how (do|can) i pay/)) {
-    return { text: 'You pay securely online through Paystack by M-Pesa or card. We never see your card details or M-Pesa PIN. Templates download straight after payment.', links: [['Prices', '/pricing']] };
+    return { text: ONLINE_PAYMENTS ? 'You pay securely online by M-Pesa or card. We never see your card details or M-Pesa PIN. Templates download straight after payment.' : 'Online payment is paused for now. Order on WhatsApp (+254 754 835 544) and we will confirm how to pay by M-Pesa.', links: [['Prices', '/pricing']] };
   }
   if (is(/contact|whatsapp|call|email|talk to|human|agent/)) {
     return { text: 'You can reach us on WhatsApp at +254 754 835 544 or by email at info@scholarnexushub.com.', links: [['Chat on WhatsApp', WA]] };

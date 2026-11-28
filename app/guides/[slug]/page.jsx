@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { SiteHeader, SiteFooter } from '../../../components/SiteShell';
 import ProtectedPreview from '../../../components/ProtectedPreview';
 import PayButton from '../../../components/PayButton';
-import { GUIDES, fmtKES, fmtUSD, orderLink } from '../../../lib/pricing';
+import { GUIDES, fmtKES, fmtUSD, orderLink, ONLINE_PAYMENTS } from '../../../lib/pricing';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return GUIDES.map((g) => ({ slug: g.slug })); }
@@ -38,7 +38,7 @@ export default async function Page({ params }) {
                 <li>✔ Which 2 courses to buy, so you do not waste money</li>
                 <li>✔ Free official practice tests from the British Council and IELTS.org</li>
                 <li>✔ 6-week study plan and money-saving tips</li>
-                <li>✔ Pay by M-Pesa or card, instant PDF download</li>
+                <li>✔ {ONLINE_PAYMENTS ? 'Pay by M-Pesa or card, instant PDF download' : 'Order on WhatsApp, pay by M-Pesa, PDF sent to you'}</li>
               </ul>
               <p className="text-3xl font-bold text-green-700 mb-1">{fmtKES(g.kes)}</p>
               <p className="text-slate-500 mb-5">{fmtUSD(g.usd)} for international buyers</p>

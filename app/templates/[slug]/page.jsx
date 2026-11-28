@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SiteHeader, SiteFooter } from '../../../components/SiteShell';
 import ProtectedPreview from '../../../components/ProtectedPreview';
-import { TEMPLATES, TEMPLATE_BUNDLE, fmtKES, fmtUSD, buyLink } from '../../../lib/pricing';
+import { TEMPLATES, TEMPLATE_BUNDLE, fmtKES, fmtUSD, buyLink, ONLINE_PAYMENTS } from '../../../lib/pricing';
 import PayButton from '../../../components/PayButton';
 
 export const dynamicParams = false;
@@ -34,7 +34,7 @@ export default async function Page({ params }) {
               <ul className="space-y-2 text-sm text-slate-700 mb-6">
                 <li>✔ Full, editable Word file (.docx)</li>
                 <li>✔ Complete example plus tips in each section</li>
-                <li>✔ Pay by M-Pesa or card</li>
+                <li>✔ {ONLINE_PAYMENTS ? 'Pay by M-Pesa or card' : 'Order on WhatsApp, pay by M-Pesa'}</li>
                 <li>✔ Instant download after payment</li>
               </ul>
               <p className="text-3xl font-bold text-green-700 mb-1">{fmtKES(t.kes)}</p>

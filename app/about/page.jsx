@@ -32,7 +32,7 @@ export default function Page() {
         <h2 className="text-xl font-bold mt-8 mb-2 text-slate-900">What we do</h2>
         <ul className="list-disc pl-6 space-y-1">
           <li><strong>Verified listings.</strong> {scholarships.length}+ scholarships and programmes, each checked against the official source, with the money you get, the deadline and the official application link. Scholarship information is always free.</li>
-          <li><strong>Application help.</strong> Reviews and editing for CVs, motivation letters, statements of purpose and research proposals. See <Link href="/pricing" className="text-blue-600 underline">services and prices</Link>.</li>
+          <li><strong>Application help.</strong> Reviews of CVs, motivation letters and statements of purpose, plus study-abroad and career guidance. See <Link href="/pricing" className="text-blue-600 underline">services and prices</Link>.</li>
           <li><strong>Free AI tools.</strong> A <Link href="/tools/matcher" className="text-blue-600 underline">scholarship matcher</Link>, <Link href="/tools/cv-polisher" className="text-blue-600 underline">CV polisher</Link> and <Link href="/tools/writing-checker" className="text-blue-600 underline">SOP reviewer</Link>.</li>
         </ul>
 

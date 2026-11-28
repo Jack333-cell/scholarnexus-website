@@ -1,4 +1,4 @@
-import { GraduationCap, FlaskConical, Laptop, Briefcase, School, Presentation, MessageCircle, Mail, ShieldCheck, BookOpen, PenLine, Users, Award, Wallet, Clock, Lock } from 'lucide-react';
+import { GraduationCap, Laptop, Briefcase, School, Presentation, MessageCircle, Mail, ShieldCheck, Users, Award, Wallet, Clock, Lock } from 'lucide-react';
 
 const WHATSAPP = '254754835544';
 const EMAIL = 'info@scholarnexushub.com';
@@ -11,53 +11,6 @@ const mailLink = (service) =>
 // accent: Tailwind classes for the card's colour band, icon tint and bullets
 const services = [
   {
-    id: 'research',
-    title: 'Thesis & Research Support',
-    icon: FlaskConical,
-    accent: { band: 'bg-blue-600', icon: 'text-blue-600 bg-blue-50', dot: 'bg-blue-600' },
-    blurb: 'Make your thesis, dissertation or paper ready to submit.',
-    items: [
-      'Thesis & dissertation formatting (APA, Harvard, Vancouver, university templates)',
-      'Proofreading & language editing',
-      'Topic selection & research proposal guidance',
-      'Research design & methodology guidance',
-      'Literature review guidance',
-      'Referencing and Mendeley/Zotero setup',
-      'Data analysis guidance (SPSS, R, Python, Excel)',
-      'Similarity (plagiarism) report review & proper citation guidance',
-    ],
-  },
-  {
-    id: 'publication',
-    title: 'Research & Publication Support',
-    icon: BookOpen,
-    accent: { band: 'bg-teal-600', icon: 'text-teal-700 bg-teal-50', dot: 'bg-teal-600' },
-    blurb: 'Take your research from manuscript to published paper.',
-    items: [
-      'Journal selection guidance (scope, indexing, avoiding predatory journals)',
-      'Manuscript formatting to journal guidelines',
-      'Cover letters & submission process support',
-      'Responding to reviewer comments',
-      'Research mentorship',
-      'Citation & bibliography support',
-    ],
-  },
-  {
-    id: 'writing',
-    title: 'Academic Writing Support',
-    icon: PenLine,
-    accent: { band: 'bg-orange-500', icon: 'text-orange-600 bg-orange-50', dot: 'bg-orange-500' },
-    blurb: 'Improve your own writing: we edit, review and coach.',
-    items: [
-      'Essay & assignment editing and feedback',
-      'Literature review structuring & feedback',
-      'Case study structure & feedback',
-      'Plagiarism-report review & proper paraphrasing/citation coaching',
-      'Referencing styles: APA, MLA, Harvard, Chicago, Vancouver',
-      'Referencing tools: Mendeley, Zotero, EndNote',
-    ],
-  },
-  {
     id: 'scholarships',
     title: 'Scholarships & Admissions',
     icon: GraduationCap,
@@ -67,7 +20,7 @@ const services = [
       'Global scholarship alerts (email & X)',
       'Scholarship search & matching to your profile',
       'University & programme selection',
-      'Motivation letter / SOP review and editing',
+      'Motivation letter / SOP review and feedback',
       'Academic CV & Europass CV',
       'Application review before you submit',
       'Recommendation letter guidance for referees',
@@ -143,8 +96,8 @@ export default function Services() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <p className="text-sm font-semibold tracking-wide uppercase text-amber-600 mb-2">Our Services</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">Support for Education, Research &amp; Work</h2>
-          <p className="text-slate-600">From thesis formatting to remote-work applications, tell us what you need and we'll guide you.</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">Support for Scholarships, Careers &amp; Work</h2>
+          <p className="text-slate-600">From scholarship applications to remote-work profiles, tell us what you need and we'll guide you.</p>
           <div className="flex flex-wrap justify-center gap-3 mt-5">
             <a href="/pricing" className="px-5 py-2.5 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700">See prices (from KES 250)</a>
             <a href="/templates" className="px-5 py-2.5 border-2 border-blue-600 text-blue-700 font-semibold rounded-lg hover:bg-blue-50">Preview CV &amp; SOP templates</a>

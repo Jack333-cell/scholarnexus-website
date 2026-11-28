@@ -1,8 +1,15 @@
 'use client';
 import { useState } from 'react';
+import { ONLINE_PAYMENTS } from '../lib/pricing';
 
 // Asks for the buyer's email, starts a Paystack checkout (M-Pesa or card) and redirects to it.
 // If online payment is not switched on yet, it falls back to the WhatsApp order link.
+// "Buy and download (KES 250)" -> "Order on WhatsApp (KES 250)"
+const orderLabel = (label) => {
+  const price = String(label).match(/KES [\d,]+/);
+  return price ? `Order on WhatsApp (${price[0]})` : 'Order on WhatsApp';
+};
+
 export default function PayButton({ id, label = 'Pay now', fallback, className = '', compact = false }) {
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState('');
@@ -20,6 +27,13 @@ export default function PayButton({ id, label = 'Pay now', fallback, className =
       setErr(j.error === 'bad_email' ? 'Please enter a valid email address.' : 'Could not start the payment. Please try again or order on WhatsApp.');
     } catch { setErr('Network error. Please try again.'); }
     setBusy(false);
+  }
+
+  // Online checkout paused: send the buyer straight to the WhatsApp order link instead.
+  if (!ONLINE_PAYMENTS) {
+    return fallback
+      ? <a href={fallback} target="_blank" rel="noopener noreferrer" className={className}>{orderLabel(label)}</a>
+      : <a href="mailto:info@scholarnexushub.com" className={className}>Order by email</a>;
   }
 
   if (!open) {
