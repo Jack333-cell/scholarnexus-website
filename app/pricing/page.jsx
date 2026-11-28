@@ -1,12 +1,12 @@
 import Link from 'next/link';
 import { SiteHeader, SiteFooter } from '../../components/SiteShell';
-import { FREE, PRICE_GROUPS, TERMS, fmtKES, fmtUSD, orderLink } from '../../lib/pricing';
+import { FREE, PRICE_GROUPS, TERMS, fmtKES, fmtUSD, orderLink, ONLINE_PAYMENTS } from '../../lib/pricing';
 import { serviceId } from '../../lib/catalog';
 import PayButton from '../../components/PayButton';
 
 export const metadata = {
-  title: 'Services and Prices: CV, SOP, Thesis and Publication Support',
-  description: 'Affordable academic services from ScholarNexus: CV and SOP review, thesis formatting, editing, data analysis guidance, publication and career support. Scholarship information is always free.',
+  title: 'Services and Prices: CV, SOP, Application and Career Support',
+  description: 'Affordable application and career services from ScholarNexus: CV and SOP review, study-abroad consultations, LinkedIn and online-work setup, and digital skills. Scholarship information is always free.',
   alternates: { canonical: '/pricing' },
 };
 
@@ -16,7 +16,7 @@ export default function Page() {
       <SiteHeader />
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <h1 className="text-3xl md:text-4xl font-bold mb-3">Services and Prices</h1>
-        <p className="text-lg text-slate-600 mb-8">Clear prices in Kenyan shillings and US dollars. Pay securely online by M-Pesa or card through Paystack.</p>
+        <p className="text-lg text-slate-600 mb-8">Clear prices in Kenyan shillings and US dollars. {ONLINE_PAYMENTS ? 'Pay securely online by M-Pesa or card.' : 'Online payment is paused for now, so order on WhatsApp and we will confirm how to pay by M-Pesa.'}</p>
 
         <section className="mb-10 rounded-xl border-2 border-green-200 bg-green-50 p-6">
           <h2 className="text-xl font-bold text-green-800 mb-3">Always free</h2>
@@ -73,7 +73,7 @@ export default function Page() {
           <ul className="space-y-2 text-slate-700">
             {TERMS.map(([b, t]) => <li key={b}><strong>{b}:</strong> {t}</li>)}
           </ul>
-          <p className="text-sm text-slate-500 mt-4">Prices in KES are based on about KES 129 per US dollar. Payments are processed securely by Paystack; we never see your card or M-Pesa PIN. After paying, send your document on WhatsApp (+254 754 835 544) or to info@scholarnexushub.com.</p>
+          <p className="text-sm text-slate-500 mt-4">Prices in KES are based on about KES 129 per US dollar. {ONLINE_PAYMENTS ? 'Payments are processed securely online; we never see your card or M-Pesa PIN.' : 'Online card payment is paused for now: order on WhatsApp (+254 754 835 544) or at info@scholarnexushub.com and we will confirm how to pay by M-Pesa.'} After paying, send your document on WhatsApp (+254 754 835 544) or to info@scholarnexushub.com.</p>
         </section>
       </main>
       <SiteFooter />

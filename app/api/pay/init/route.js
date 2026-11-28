@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
 import { getItem } from '../../../../lib/catalog';
 import { paystack, paystackReady } from '../../../../lib/paystack';
+import { ONLINE_PAYMENTS } from '../../../../lib/pricing';
 
 export async function POST(req) {
-  if (!paystackReady()) return NextResponse.json({ error: 'not_configured' }, { status: 503 });
+  if (!ONLINE_PAYMENTS || !paystackReady()) return NextResponse.json({ error: 'not_configured' }, { status: 503 });
   const body = await req.json().catch(() => ({}));
   const item = getItem(body.id);
   const email = String(body.email || '').trim().toLowerCase();

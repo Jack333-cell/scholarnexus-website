@@ -597,8 +597,7 @@ const ScholarNexus = () => {
             <div>
               <h4 className="font-bold text-white mb-4">Our Services</h4>
               <ul className="space-y-2 text-sm">
-                <li><a href="#services" className="hover:text-blue-400 transition">Thesis &amp; research support</a></li>
-                <li><a href="#services" className="hover:text-blue-400 transition">Scholarships &amp; admissions</a></li>
+                                <li><a href="#services" className="hover:text-blue-400 transition">Scholarships &amp; admissions</a></li>
                 <li><a href="#services" className="hover:text-blue-400 transition">Online work &amp; AI training jobs</a></li>
                 <li><a href="#services" className="hover:text-blue-400 transition">CVs &amp; job applications</a></li>
                 <li><a href="#services" className="hover:text-blue-400 transition">Teaching resources &amp; tutoring</a></li>

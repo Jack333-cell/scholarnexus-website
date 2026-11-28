@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { polishCV, cvCanonical } from '../lib/cvPolish';
-import { CV_POLISH, fmtKES, fmtUSD, orderLink } from '../lib/pricing';
+import { CV_POLISH, fmtKES, fmtUSD, orderLink, ONLINE_PAYMENTS } from '../lib/pricing';
 import CvPreview from './CvPreview';
 
 export const sha256 = async (text) => {
@@ -41,6 +41,7 @@ export default function CvPolisher() {
 
   async function pay(e) {
     e.preventDefault(); setBusy(true); setMsg('');
+    if (!ONLINE_PAYMENTS) { window.open(orderLink(`Polished CV download (${format.toUpperCase()}, ${fmtKES(CV_POLISH.kes)})`), '_blank', 'noopener'); setBusy(false); return; }
     const canon = cvCanonical(result.cv); const cvHash = await sha256(canon);
     try { localStorage.setItem('sn_cv_' + cvHash, canon); } catch {}
     const r = await fetch('/api/pay/init', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: 'cv-polish', email, cvHash, format }) });
@@ -108,7 +109,7 @@ export default function CvPolisher() {
                 <form onSubmit={pay}>
                   <p className="text-xl font-bold mb-1">Get the full polished CV</p>
                   <p className="text-3xl font-bold text-green-700">{fmtKES(CV_POLISH.kes)} <span className="text-base font-normal text-slate-500">/ {fmtUSD(CV_POLISH.usd)}</span></p>
-                  <p className="text-sm text-slate-600 mb-4">Pay by M-Pesa or card. Download straight away.</p>
+                  <p className="text-sm text-slate-600 mb-4">{ONLINE_PAYMENTS ? 'Pay by M-Pesa or card. Download straight away.' : 'Online payment is paused for now. Order on WhatsApp and we will send your polished file.'}</p>
                   <p className="text-sm font-semibold text-slate-800 mb-2">Choose your format</p>
                   <div className="grid grid-cols-2 gap-2 mb-4">
                     {[['pdf', 'PDF', 'Ready to send or upload'], ['docx', 'Word (.docx)', 'Edit it yourself later']].map(([v, l, d]) => (
@@ -118,8 +119,8 @@ export default function CvPolisher() {
                       </label>
                     ))}
                   </div>
-                  <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email (for the receipt)" className="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm mb-3 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                  <button disabled={busy} className="w-full py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 disabled:opacity-60">{busy ? 'Opening checkout…' : `Pay ${fmtKES(CV_POLISH.kes)} and download ${format === 'pdf' ? 'PDF' : 'Word'}`}</button>
+                  {ONLINE_PAYMENTS && <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email (for the receipt)" className="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm mb-3 focus:outline-none focus:ring-2 focus:ring-blue-500" />}
+                  <button disabled={busy} className="w-full py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 disabled:opacity-60">{busy ? 'Opening checkout…' : ONLINE_PAYMENTS ? `Pay ${fmtKES(CV_POLISH.kes)} and download ${format === 'pdf' ? 'PDF' : 'Word'}` : `Order on WhatsApp (${fmtKES(CV_POLISH.kes)})`}</button>
                   <p className="text-xs text-slate-500 mt-3">Want a person to rewrite it fully? <a href="/pricing#applications" className="text-blue-600 underline">See CV services</a>.</p>
                 </form>
               )}

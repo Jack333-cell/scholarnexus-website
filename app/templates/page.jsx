@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { SiteHeader, SiteFooter } from '../../components/SiteShell';
 import ProtectedPreview from '../../components/ProtectedPreview';
-import { TEMPLATES, TEMPLATE_BUNDLE, fmtKES, fmtUSD, buyLink } from '../../lib/pricing';
+import { TEMPLATES, TEMPLATE_BUNDLE, fmtKES, fmtUSD, buyLink, ONLINE_PAYMENTS } from '../../lib/pricing';
 import PayButton from '../../components/PayButton';
 
 export const metadata = {
@@ -43,7 +43,7 @@ export default function Page() {
             </div>
           ))}
         </div>
-        <p className="text-sm text-slate-500 mt-10">Pay by M-Pesa or card through Paystack, then download the full Word file (.docx) straight away. Need someone to review your own document instead? See <Link href="/pricing" className="text-blue-600 underline">our review services</Link>.</p>
+        <p className="text-sm text-slate-500 mt-10">{ONLINE_PAYMENTS ? 'Pay by M-Pesa or card, then download the full Word file (.docx) straight away.' : 'Online payment is paused for now: order on WhatsApp and we will send you the full Word file (.docx).'} Need someone to review your own document instead? See <Link href="/pricing" className="text-blue-600 underline">our review services</Link>.</p>
       </main>
       <SiteFooter />
     </div>
