@@ -19,7 +19,9 @@ Submit new URLs: `node scripts/indexnow.mjs <url> [<url>...]`.
 ```
 python3 scripts/poster.py spec.json public/posters/<YYYY-MM-DD>-<slug>.png
 ```
-spec keys: kind (opportunity|service), tag, country, title, money, points[<=5], deadline, cta. Plain text only (no emoji).
+spec keys: kind (opportunity|service), tag, country, title, money, points[<=5], deadline, cta, style, hook, hero, hero_sub. Plain text only (no emoji).
+**Vary the posters (Jack, 29 Nov 2026): don't use the same design for every post or every day.** Styles: `hero` (navy, giant money figure), `card` (light card, teal "YOU GET" box), `stripe` (navy top / white bottom with gold band), `classic` (original). Give each of the day's posters a different style (rotate so the day's first style also changes from yesterday), and always set a punchy `hook` (e.g. "Get paid to do your PhD in Australia"), `hero` (the money figure, e.g. "A$40,600") and `hero_sub` (e.g. "a year, tax-free + tuition paid"). If `style` is left out it is picked from the file name.
+Every post must carry a caption (X and Facebook) – never post a poster on its own.
 Brand: navy #0a1f44, gold #c9a227, light #eef1f8. Always open the PNG with Read and check it before posting.
 Posters are public at `https://www.scholarnexushub.com/posters/<file>` once deployed.
 
