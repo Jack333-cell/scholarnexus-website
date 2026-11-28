@@ -52,6 +52,7 @@ Do steps 1–3 in a fresh page load for every post (window.name is cleared after
 Navigate (force) to `https://x.com/compose/post`, wait for `[data-testid=tweetTextarea_0]` (empty), paste text via ClipboardEvent DataTransfer text/plain, verify `innerText.replace(/\n\n\n/g,'\n\n')===txt`, attach poster, click `[data-testid=tweetButton]`, wait for "Your post was sent". Keep text ≤ 280 chars (URLs count 23). Verify with `https://x.com/search?q=from%3ASaharanAfric%20<term>&f=live`.
 
 ## Facebook posting (as the ScholarNexus Page)
+**Login (Jack, 29 Nov 2026):** if Facebook or X shows a login / "Continue as Jack Otieno" / password screen, don't touch it (no clicking Continue, never close or dismiss it, never log out). Message Jack that he needs to log in inside the Claude browser pane, then WAIT: re-check the page every ~60 s (navigate to facebook.com and look for "What's on your mind") for up to 20 min before giving up. Never click "Log out" or switch accounts.
 1. `https://www.facebook.com/` → click role=button containing "What's on your mind, ScholarNexus" (if it says another name, stop: wrong profile).
 2. Paste caption, then poster, into the dialog `[contenteditable=true]`; wait ~4 s; click "Next".
 3. Post settings loads slowly: take a screenshot / wait until "Share to groups" shows, then click that row ONCE by coordinate (ref clicks may only hover). Wait ~4 s.
