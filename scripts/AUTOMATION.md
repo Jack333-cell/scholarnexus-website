@@ -61,7 +61,7 @@ Navigate (force) to `https://x.com/compose/post`, wait for `[data-testid=tweetTe
 4b. Post settings slides in slowly and its rows move while animating – take a fresh screenshot right before every coordinate click (a stale click once landed on **Share to Instagram** and switched it on; it must stay Off). Before posting, check the text shows "Share to Instagram / Off". Close "New notification" toasts first.
 5. Click the single visible "Post" button; click "Publish Original Post" if offered; wait for "Your post has been published".
 If a script times out or the composer looks duplicated, reload facebook.com and start that post again from step 1 (check the Page first so you never double-post).
-Service posters go to the Page AND the same 6 groups (Jack, 25 Nov 2026).
+**Service posters go to the ScholarNexus Page ONLY – never share them to groups (Jack, 29 Nov 2026; replaces the 25 Nov rule).** For service posters skip steps 3–4 (Share to groups) entirely; just check Instagram Off and Boost post Off, then Post.
 If a post already went out Page-only, share it from the Page post instead of reposting: Share icon -> Group -> pick the group -> Post (toast "Shared to your group"), once per group; the post's share count should reach 6.
 X may show "Don't forget to make your image accessible" after clicking Post: click "Not this time".
 Service posters: don't set `money` (it renders a "FUNDING" box); put prices in the points.
