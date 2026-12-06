@@ -2,6 +2,9 @@
 
 Used by the daily scheduled tasks. Repo: Jack333-cell/scholarnexus-website (Next.js 14, Vercel auto-deploys `main`).
 
+## ⛔ SOCIAL POSTING PAUSED (Jack, 6 Dec 2026)
+**Do NOT post anything to Facebook or X (no posts, shares, or group shares) until Jack gives a new command in chat to resume.** Scheduled tasks may still build listings/posters and push the website, but must skip every Facebook/X step and tell Jack the posts are paused. Remove this section only when Jack says to resume.
+
 ## Commits
 ```
 git -c user.name="Jack Odoyo Otieno" -c user.email="noreply@users.noreply.github.com" commit -m "..."
